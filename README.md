@@ -1,41 +1,41 @@
-# Multi-Agent Personalized Children's Storytelling System
+# سامانه چندعاملی تولید داستان اختصاصی کودک
 
-## Project Overview
-### Dynamic Story Length Control
+این پروژه با استفاده از چارچوب **Microsoft AutoGen** و سرویس **AvalAI** طراحی و پیاده‌سازی شده است. هدف آن تولید داستان‌های اختصاصی و متناسب با سن، علایق، شخصیت موردعلاقه و درخواست‌های هر کودک است.
 
-The system includes an automatic story length validation and adjustment mechanism.
+سامانه از سه عامل هوشمند مستقل تشکیل شده است:
 
-- The requested word count is read dynamically from the input JSON file.
-- The Storyteller generates the final story based on the requested length.
-- The system counts the words in the generated story.
-- An acceptable range of ±10% around the target word count is defined.
-- If the story length falls outside this range, the Storyteller receives one additional request to adjust it.
-- The final word count and target range are recorded in the interaction log.
+- **نویسنده (Author):** پیش‌نویس اولیه داستان را بر اساس اطلاعات ورودی تولید می‌کند.
+- **ویراستار (Editor):** داستان را ارزیابی می‌کند، امتیاز می‌دهد و در صورت نیاز بازخورد اصلاحی ارائه می‌دهد.
+- **داستانگو (Storyteller):** نسخه منتخب داستان را به روایتی جذاب و مناسب بلندخوانی برای کودک تبدیل می‌کند.
 
-This feature helps the system follow the user's requested story length more accurately while preserving the main plot, characters, moral message, and ending.
+## معماری سامانه و گردش کار
 
-This project is a multi-agent system developed using Microsoft AutoGen. It generates personalized children's stories based on the child's age, interests, favorite character, and story preferences.
+فرایند تولید داستان به‌صورت مرحله‌ای و با همکاری سه عامل انجام می‌شود:
 
-The system uses three specialized AI agents:
+1. اطلاعات ورودی از فایل JSON خوانده می‌شود.
+2. عامل نویسنده پیش‌نویس اولیه داستان را تولید می‌کند.
+3. عامل ویراستار داستان را بررسی و ارزیابی می‌کند.
+4. در صورت نیاز به اصلاح، بازخورد ویراستار به نویسنده منتقل می‌شود.
+5. نویسنده بر اساس بازخورد دریافتی داستان را اصلاح می‌کند.
+6. حداکثر دو دور اصلاح برای جلوگیری از تکرار نامحدود در نظر گرفته شده است.
+7. در پایان، بهترین نسخه موجود بر اساس امتیاز ارزیابی انتخاب می‌شود.
+8. عامل داستانگو نسخه نهایی را برای بلندخوانی آماده می‌کند.
+9. خروجی نهایی در قالب JSON ذخیره می‌شود.
 
-- **Author:** Creates the initial story based on the input information.
-- **Editor:** Evaluates the story and provides feedback for improvement.
-- **Storyteller:** Converts the selected story into an engaging version suitable for reading aloud.
+## کنترل پویای تعداد کلمات داستان
 
-## System Architecture
+سامانه دارای سازوکار بررسی و تنظیم خودکار طول داستان است:
 
-The system follows a sequential multi-agent workflow:
+- تعداد کلمات موردنظر از فایل ورودی JSON خوانده می‌شود.
+- داستانگو هنگام تولید نسخه نهایی، طول درخواستی را در نظر می‌گیرد.
+- تعداد کلمات داستان تولیدشده محاسبه می‌شود.
+- بازه قابل‌قبول برابر با ۱۰ درصد کمتر یا بیشتر از تعداد کلمات هدف است.
+- اگر طول داستان خارج از این بازه باشد، یک درخواست اصلاح دیگر برای داستانگو ارسال می‌شود.
+- تعداد کلمات نهایی و بازه موردنظر در گزارش تعاملات ثبت می‌شوند.
 
-1. The input JSON file is loaded.
-2. The Author generates the initial story.
-3. The Editor reviews the story and assigns a score.
-4. If revision is required, the Author improves the story based on the Editor's feedback.
-5. The system allows a maximum of two revision rounds.
-6. The best available version is selected.
-7. The Storyteller prepares the final version.
-8. The final result is saved as a JSON file.
+این قابلیت به رعایت دقیق‌تر طول درخواستی کمک می‌کند، در حالی که خط داستانی، شخصیت‌ها، پیام اصلی و پایان داستان باید حفظ شوند.
 
-## Technologies Used
+## فناوری‌ها و ابزارهای استفاده‌شده
 
 - Python 3.10+
 - Microsoft AutoGen AgentChat
@@ -43,10 +43,10 @@ The system follows a sequential multi-agent workflow:
 - AvalAI API
 - python-dotenv
 
-## Project Structure
+## ساختار پروژه
 
 ```text
-project/
+LLM_Agent_Assignment_2_4041284033/
 ├── agents/
 │   ├── __init__.py
 │   ├── author.py
@@ -60,110 +60,128 @@ project/
 │   ├── inputs/
 │   └── outputs/
 ├── logs/
-├── config.py
 ├── main.py
-├── input.json
-├── output.json
+├── config.py
 ├── requirements.txt
 ├── README.md
 ├── report.md
+├── test_author.py
+├── test_editor.py
+├── test_storyteller.py
+├── test_editor_revision.py
 ├── .env.example
 └── .gitignore
 ```
 
-## Installation
+## نصب و راه‌اندازی
 
-Clone the repository:
+### ۱. دریافت پروژه
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd YOUR_REPOSITORY_NAME
+git clone https://github.com/ShahrzadGhelijlou79/LLM_Agent_Assignment_2_4041284033.git
+cd LLM_Agent_Assignment_2_4041284033
 ```
 
-Create and activate a virtual environment:
+### ۲. ساخت و فعال‌سازی محیط مجازی
 
-```bash
+در ویندوز:
+
+```powershell
 python -m venv .venv
+.venv\Scripts\activate
 ```
 
-Install dependencies:
+در Linux یا macOS:
 
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-## API Configuration
+### ۳. نصب وابستگی‌ها
 
-Create a `.env` file in the project root directory and add your AvalAI API key:
+```bash
+python -m pip install -r requirements.txt
+```
+
+## تنظیم کلید API
+
+برای اتصال به سرویس AvalAI به یک کلید API معتبر نیاز است.
+
+در مسیر اصلی پروژه، فایلی با نام `.env` ایجاد کنید و کلید خود را در آن قرار دهید:
 
 ```env
 AVALAI_API_KEY=your_api_key_here
 ```
 
-Never upload your actual API key or `.env` file to GitHub.
+**نکته امنیتی:** کلید واقعی API را در کد برنامه یا مخزن GitHub قرار ندهید. فایل `.env` نباید در GitHub بارگذاری شود. فایل `.env.example` صرفاً برای نمایش قالب تنظیمات ارائه شده است.
 
-## Running the Application
+## اجرای برنامه
 
-Run the system using:
+برای اجرای سامانه از دستور زیر استفاده کنید:
 
 ```bash
 python main.py --input input.json --output output.json
 ```
 
-To run an example:
+برای اجرای یکی از نمونه‌های پروژه:
 
 ```bash
 python main.py --input examples/inputs/input_02.json --output examples/outputs/output_02.json
 ```
 
-## Input Format
+## ساختار داده‌های ورودی
 
-The input JSON contains:
+فایل ورودی با فرمت JSON شامل سه بخش اصلی است:
 
-- `story_id`: Unique story identifier.
-- `child`: Child's personal preferences and reading level.
-- `story_request`: Story theme, moral, setting, target word count, required elements, and excluded content.
+- `story_id`: شناسه اختصاصی داستان.
+- `child`: شامل نام، سن، علایق، شخصیت موردعلاقه و سطح مطالعه کودک.
+- `story_request`: شامل موضوع داستان، پیام اخلاقی، محل وقوع داستان، تعداد کلمات هدف، عناصر ضروری و مواردی که باید از آن‌ها اجتناب شود.
 
-## Output Format
+## ساختار داده‌های خروجی
 
-The generated JSON contains:
+خروجی برنامه در قالب JSON و با کلیدهای زیر ذخیره می‌شود:
 
-- `story_id`
-- `title`
-- `story`
-- `moral`
-- `age_range`
+- `story_id`: شناسه داستان.
+- `title`: عنوان داستان.
+- `story`: متن نهایی داستان.
+- `moral`: پیام اخلاقی داستان.
+- `age_range`: محدوده سنی پیشنهادی برای داستان.
 
-## Revision Management
+## مدیریت چرخه اصلاح
 
-The Editor evaluates stories based on age appropriateness, coherence, creativity, input requirements, and content safety.
+عامل ویراستار کیفیت داستان را از نظر تناسب با سن کودک، انسجام روایت، خلاقیت، رعایت درخواست‌های ورودی و ایمنی محتوا بررسی می‌کند.
 
-The system supports a maximum of two revision rounds. If the story is not approved within the allowed rounds, the best available version is selected based on its evaluation score.
+سامانه حداکثر دو دور اصلاح را پشتیبانی می‌کند. اگر داستان در این تعداد دفعات تأیید نشود، نسخه‌ای که بالاترین امتیاز ارزیابی را دریافت کرده است انتخاب خواهد شد.
 
-## Interaction Logs
+## ثبت گزارش تعاملات
 
-Agent interactions and execution information are saved in the `logs/` directory for debugging and evaluation.
+تعاملات میان عامل‌ها و اطلاعات مربوط به اجرای برنامه در پوشه `logs/` ذخیره می‌شوند. این گزارش‌ها امکان بررسی روند همکاری عامل‌ها، بازخوردهای ویراستار و اصلاحات نویسنده را فراهم می‌کنند.
 
-## Example Tests
+## نمونه‌ها و آزمون‌ها
 
-Three example inputs and their corresponding outputs are included in the `examples/` directory.
-### Revision Cycle Test
+سه نمونه ورودی و خروجی متناظر آن‌ها در پوشه `examples/` قرار داده شده‌اند.
 
-The revision cycle was tested separately using an intentionally incomplete story draft.
+### آزمون چرخه اصلاح
 
-- First Editor review: NEEDS_REVISION (25/100)
-- Author revision: Completed successfully
-- Second Editor review: APPROVED (96/100)
+چرخه اصلاح به‌صورت جداگانه با استفاده از یک پیش‌نویس عمداً ناقص آزمایش شده است:
 
-The complete interaction log is available at:
+- ارزیابی اول ویراستار: نیازمند اصلاح (25 از 100)
+- اصلاح داستان توسط نویسنده: با موفقیت انجام شد.
+- ارزیابی دوم ویراستار: تأیید شد (96 از 100)
 
-`logs/revision_cycle_test.txt`
+گزارش کامل این فرایند در فایل زیر موجود است:
 
-Run the test with:
+```text
+logs/revision_cycle_test.txt
+```
+
+برای اجرای آزمون:
 
 ```bash
 python test_editor_revision.py
+```
 
-## Author
+## توسعه‌دهنده
 
-Developed as part of the LLM Agents course assignment.
+این پروژه در چارچوب تمرین دوم درس **LLM Agents** و با هدف طراحی و پیاده‌سازی یک سامانه چندعاملی تولید داستان اختصاصی کودک توسعه داده شده است.
