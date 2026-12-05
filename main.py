@@ -251,37 +251,6 @@ async def generate_story(input_data):
         )
 
 
-        adjustment_result = await storyteller.run(
-                task=(
-                    f"متن داستان زیر {actual_word_count} کلمه دارد، "
-                    f"اما تعداد کلمات هدف {target_word_count} است. "
-                    f"داستان را به بازه {lower_limit} تا {upper_limit} کلمه "
-                    "برسان. اگر کوتاه است، جزئیات و گفت‌وگوهای مرتبط اضافه کن؛ "
-                    "اگر بلند است، تکرارها را کاهش بده. "
-                    "شخصیت‌ها، رویدادهای اصلی، پیام و پایان را تغییر نده. "
-                    "عنوان را نیز حفظ کن.\n\n"
-                    f"STORY:\n{final_story}"
-                )
-            )
-
-        final_story = adjustment_result.messages[-1].content
-        final_title = extract_title(final_story)
-        actual_word_count = count_story_words(final_story)
-
-        log_entries.append(
-            f"TARGET WORD COUNT: {target_word_count}\n"
-            f"FINAL WORD COUNT: {actual_word_count}\n"
-            f"ACCEPTED RANGE: {lower_limit}-{upper_limit}\n"
-            "FINAL STORYTELLER OUTPUT:\n" + final_story
-        )
-
-        print(
-            f"Final story word count: {actual_word_count} "
-            f"(target: {target_word_count})"
-        )
-
-
-
         # Build the exact required output structure.
         child_age = int(input_data["child"]["age"])
 
